@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an improvement to a digital design workflow.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe a concrete design, classroom exercise or workflow and what gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What should the user see or be able to do? Give a small example.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and constraints
+      description: Include any workarounds, accessibility needs or platform limitations.

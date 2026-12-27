@@ -1,12 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 — First release candidate
 
-- Added native Windows setup and launch scripts with dependency checks, Docker builds, simulator self-test and browser opening.
-
-- Added a Windows launcher, Ubuntu setup script and local startup integration test.
-
-- Added the React and Monaco workbench with two themes, ten circuits, editable testbenches and a base converter.
-- Added local Docker-backed Icarus compilation and simulation through FastAPI.
-- Added VCD inspection, simulation diagnostics, exhaustive combinational truth tables and JSON, VCD and CSV exports.
-- Added CI, local setup instructions, license checks and execution boundary tests.
+- Edit and simulate Verilog locally with React, Monaco, FastAPI and Icarus Verilog.
+- Explore ten digital circuits, generate testbenches and truth tables, and convert number bases.
+- Inspect VCD waveforms and export JSON, CSV or raw VCD files.
+- Install with Windows batch files or the Linux/WSL launcher. Run simulations in disposable Docker containers.
+- Identify the installed version in About and access source, feedback and license links.
+- Validate generated truth-table rows before CSV export, flag unsafe waveform timestamps and reject oversized request bodies.
+- Include documentation, issue forms, license checks and Linux and Windows CI jobs.

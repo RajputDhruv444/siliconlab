@@ -75,3 +75,18 @@ You can also start the app from Ubuntu with `bash ~/siliconlab/scripts/local.sh`
 - If the launcher reports a busy port, close the other SiliconLab session. Avoid terminating unrelated services.
 - If the page refuses to connect, leave the launcher open and run `curl -I http://127.0.0.1:8765/` in a second Ubuntu terminal. If that returns 200, check WSL localhost forwarding. Save your WSL work before restarting WSL and Docker Desktop. Keep the firewall enabled.
 - If setup reports an incompatible .venv, use a Linux checkout in your Ubuntu home folder with its own virtual environment. Keep any existing Windows environment intact.
+
+## Troubleshooting checklist
+
+| Symptom | What to check |
+| --- | --- |
+| The ZIP opens but setup cannot find scripts | Use **Extract All** first. Choose a short, writable local path such as a folder under Documents. Run setup from the folder containing both batch files. |
+| Python opens the Microsoft Store | Run `py -0p` in Command Prompt to list installed interpreters. Install Python 3.13 x64 with the Python launcher if it is missing. Close and reopen the terminal. |
+| Docker says it cannot connect to the engine | Run `docker version` in PowerShell. Both Client and Server should appear. Start Docker Desktop, finish the first-run prompts and check that the selected context points to your local Linux engine with `docker context ls`. |
+| Docker build cannot download an image or package | Check free space, internet connectivity, Docker Desktop proxy settings and any managed certificate requirements. Ask your administrator for the trusted CA if required. Keep TLS verification enabled. Retry setup. |
+| WSL engine fails to start | Run `wsl --status` and `wsl --update` from PowerShell. Save work in every distribution before using `wsl --shutdown`, which stops all WSL sessions. Restart Docker Desktop. |
+| Ubuntu cannot find Docker | For the older Ubuntu route only, confirm version 2 in `wsl -l -v`. In Docker Desktop enable integration for that distribution, apply changes, reopen Ubuntu and run `docker info`. |
+| The launcher cannot bind port 8765 | In PowerShell run `Get-NetTCPConnection -LocalPort 8765 -State Listen`. Check the owning PID in Task Manager. Close a previous SiliconLab session normally. If another application owns the port, ask its owner before stopping it. |
+| Editor loads but simulation fails | Run `docker image inspect siliconlab-runner:local`. Rebuild a missing image with **setup.bat**. Try the unmodified full adder. For a custom bench, use top module tb and write wave.vcd. Check the Console for the first error. |
+
+If the issue persists, follow [the reporting guide](CONTRIBUTING.md#report-a-bug). Keep the original folder and your work intact. There is no need to reset Docker, unregister a distribution or disable your firewall.

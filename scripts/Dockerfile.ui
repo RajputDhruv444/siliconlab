@@ -6,6 +6,7 @@ RUN --mount=type=secret,id=proxy_ca \
     npm ci --no-audit --no-fund
 COPY index.html tsconfig.json vite.config.js ./
 COPY src ./src
+COPY public ./public
 COPY scripts/notices.mjs ./scripts/
 RUN npm run build
 

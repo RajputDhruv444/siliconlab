@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 from fastapi.testclient import TestClient
 from server import app
@@ -98,3 +99,39 @@ def test_isolation():
 def test_cpu_limit():
     result = submit(bench="module tb; integer i; initial forever i=i+1; endmodule")
     assert result["status"] == "runtime"
+
+
+def test_release_assets():
+    from pathlib import Path
+    from xml.etree import ElementTree
+
+    expected = json.loads(Path("package.json").read_text())["version"]
+    assert (
+        app.version
+        == expected
+        == json.loads(Path("package-lock.json").read_text())["version"]
+    )
+    page = client.get("/")
+    assert page.status_code == 200
+    assert "frame-ancestors 'none'" in page.headers["content-security-policy"]
+    assert "/siliconlab.svg" in page.text
+    scripts = re.findall(r'src="(/assets/[^"]+\.js)"', page.text)
+    assert scripts
+    bundle = client.get(scripts[0])
+    assert bundle.headers["content-type"].startswith("text/javascript")
+    assert expected in bundle.text and "About SiliconLab" in bundle.text
+    icon = client.get("/siliconlab.svg")
+    assert icon.headers["content-type"].startswith("image/svg+xml")
+    assert ElementTree.fromstring(icon.content).tag.endswith("}svg")
+    assert client.get("/THIRD_PARTY.txt").status_code == 200
+
+
+def test_request_limits():
+    for size in ("0", "160001", "invalid"):
+        response = client.post(
+            "/api/run",
+            headers={**headers, "Content-Length": size},
+            json={"design": "", "bench": ""},
+        )
+        assert response.status_code == 413
+        assert response.headers["cache-control"] == "no-store"

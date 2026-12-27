@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 fail() { echo "SiliconLab: $*" >&2; exit 1; }
-docker info >/dev/null 2>&1 || fail "Start Docker Desktop and enable Ubuntu-24.04 under Resources > WSL Integration."
+docker info >/dev/null 2>&1 || fail "Start Docker Engine. On WSL, check Docker Desktop > Resources > WSL Integration."
 
 case "${1:-start}" in
   setup)
@@ -16,15 +16,8 @@ case "${1:-start}" in
       npm ci
       npm run build
     else
-      # The official Node image avoids requiring Node or npm on Windows.
-      build_user="$(id -u):$(id -g)"
-      # Rootless Docker maps the invoking user to UID 0 in the container.
-      if docker info --format '{{json .SecurityOptions}}' | grep -q 'name=rootless'; then
-        build_user=0:0
-      fi
-      docker run --rm --user "$build_user" --env HOME=/tmp \
-        --mount "type=bind,src=$PWD,dst=/app" --workdir /app \
-        node:24-bookworm sh -ec 'npm ci && npm run build'
+      # Export only the compiled frontend. Build steps get no writable checkout.
+      docker build -f scripts/Dockerfile.ui --output type=local,dest=dist .
     fi
     bash runner/build.sh
     echo "Setup complete. Run bash scripts/local.sh to start SiliconLab."

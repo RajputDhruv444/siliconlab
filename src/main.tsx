@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Sun,
@@ -29,9 +29,10 @@ import {
   SquareFunction,
   BookOpen,
 } from "lucide-react";
-import { examples, template, convert } from "./logic";
+import { examples, template, convert, truthRows } from "./logic";
 import { Editor } from "./Editor";
 import { Waves } from "./Waves";
+import { version as release } from "../package.json";
 import "./style.css";
 const icons = [
   Plus,
@@ -77,6 +78,62 @@ function Converter() {
     </div>
   );
 }
+function About() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const repo = "https://github.com/RajputDhruv444/siliconlab";
+  return (
+    <>
+      <button
+        className="aboutButton"
+        title="About SiliconLab"
+        onClick={() => dialog.current?.showModal()}
+      >
+        About · v{release}
+      </button>
+      <dialog ref={dialog} aria-labelledby="about-title">
+        <div className="aboutHeading">
+          <img src="/siliconlab.svg" alt="" width="48" height="48" />
+          <div>
+            <h2 id="about-title">About SiliconLab</h2>
+            <strong className="accent">Version {release}</strong>
+          </div>
+          <div className="space" />
+          <button
+            aria-label="Close About"
+            onClick={() => dialog.current?.close()}
+          >
+            <X />
+          </button>
+        </div>
+        <p>
+          Write Verilog, simulate a circuit with Icarus Verilog, and inspect
+          signal changes in your browser. Select an example to start.
+        </p>
+        <p>
+          Simulations run in Docker on this computer. Use trusted code only.
+          Download your results before reloading.
+        </p>
+        <p>© 2026 Dhruv Chauhan · MIT license</p>
+        <nav>
+          <a href={repo} target="_blank" rel="noreferrer">
+            Source code
+          </a>
+          <a
+            href={repo + "/issues/new/choose"}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Report a bug or request a feature
+          </a>
+          <a href="/THIRD_PARTY.txt" target="_blank" rel="noreferrer">
+            Dependency licenses
+          </a>
+        </nav>
+      </dialog>
+    </>
+  );
+}
+
 function App() {
   const [index, select] = useState(0),
     [light, theme] = useState(localStorage.theme === "light"),
@@ -146,11 +203,7 @@ function App() {
       save({ ...data, design, bench: spec?.bench ?? bench });
       if (data.status !== "ok") show(0);
       else if (spec) {
-        const rows = data.runtime
-          .split("\n")
-          .filter((l) => l.startsWith("SL_ROW "))
-          .map((l) => l.slice(7).split(" "));
-        if (!rows.length) throw Error("No truth table rows produced.");
+        const rows = truthRows(data.runtime, spec);
         fill({ ...spec, rows });
       }
     } catch (e) {
@@ -184,7 +237,7 @@ function App() {
           <Menu />
         </button>
         <div className="brand">
-          <Cpu />
+          <img src="/siliconlab.svg" alt="" width="32" height="32" />
           Silicon<span>Lab</span>
         </div>
         <div className="crumb">
@@ -423,7 +476,7 @@ function App() {
         <Waves key={index + "-" + busy} raw={result?.vcd ?? ""} />
       </div>
       <footer>
-        <Cpu /> Icarus Verilog <div className="space" /> SystemVerilog{" "}
+        <Cpu /> Icarus Verilog <About /> <div className="space" /> SystemVerilog{" "}
         <span>UTF-8</span> <span>Spaces: 2</span>
       </footer>
     </main>

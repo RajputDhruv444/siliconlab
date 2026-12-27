@@ -16,7 +16,7 @@ monaco.languages.setMonarchTokensProvider("verilog", {
         "keyword",
       ],
       [/\b(input|output|inout|wire|reg|logic|integer|int|signed)\b/, "type"],
-      [/\d+('[bhdoBHD0][a-fA-F0-9xzXZ_]+)?/, "number"],
+      [/\d+('[bhdoBHDO][a-fA-F0-9xzXZ_]+)?/, "number"],
       [/[a-zA-Z_]\w*/, "identifier"],
       [/[&|^~+=!<>?:-]/, "operator"],
     ],

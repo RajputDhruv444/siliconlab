@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SiliconLab">
+  <rect width="64" height="64" rx="15" fill="#101b2b"/>
+  <path d="M49 15H23l-8 8v2l7 7h20l7 7v2l-8 8H15" fill="none" stroke="#56e6be" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M30 15v-9m4 43v9" stroke="#56e6be" stroke-width="4"/>
+  <g fill="#101b2b" stroke="#91beff" stroke-width="4">
+    <circle cx="48" cy="15" r="5"/><circle cx="16" cy="49" r="5"/>
+  </g>
+</svg>

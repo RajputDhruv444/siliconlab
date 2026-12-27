@@ -140,6 +140,7 @@ export function template(source: string, table = false) {
   return {
     names,
     inputs,
+    inputBits: bits,
     bench:
       "\x60timescale 1ns/1ns\n" +
       `module tb;
@@ -157,6 +158,31 @@ ${steps}
 endmodule
 `,
   };
+}
+
+// Simulator output also contains arbitrary user $display messages. Only export
+// complete, ordered digital vectors from the exhaustive testbench.
+export function truthRows(log: string, spec: ReturnType<typeof template>) {
+  const rows = log
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith("SL_ROW "))
+    .map((line) => line.slice(7).split(" "));
+  const inputColumns = spec.inputs.map((name) => spec.names.indexOf(name));
+  if (
+    rows.length !== 2 ** spec.inputBits ||
+    rows.some(
+      (row, i) =>
+        row.length !== spec.names.length ||
+        row.some((cell) => !/^[01xz]+$/i.test(cell)) ||
+        inputColumns.map((column) => row[column]).join("") !==
+          i.toString(2).padStart(spec.inputBits, "0"),
+    )
+  ) {
+    throw Error(
+      "Incomplete or invalid truth table. Check for early $finish calls or extra SL_ROW messages.",
+    );
+  }
+  return rows;
 }
 
 export type Trace = {
@@ -191,7 +217,12 @@ export function parseVcd(raw: string) {
       signals.push(t);
       ids.set(t.id, t);
     } else if (/^#\d+$/.test(first)) {
-      time = Number(first.slice(1));
+      const next = Number(first.slice(1));
+      if (!Number.isSafeInteger(next) || next < time) {
+        skipped = true;
+        break;
+      }
+      time = next;
       end = Math.max(time, end);
     } else if (/^[01xzBb]/i.test(first)) {
       const bus = /^b/i.test(first),

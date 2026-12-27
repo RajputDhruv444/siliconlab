@@ -83,7 +83,7 @@ main .lucide {
   flex: none;
   stroke-width: 1.8;
 }
-.brand .lucide {
+.brand img {
   color: var(--mint);
   width: 29px;
   height: 29px;
@@ -480,7 +480,7 @@ footer {
   .brand {
     font-size: 17px;
   }
-  .brand .lucide {
+  .brand img {
     width: 21px;
     margin-right: 4px;
   }
@@ -502,5 +502,57 @@ footer {
   .bar .cursor {
     margin: 0;
     padding: 3px;
+  }
+}
+.aboutButton {
+  font-size: 12px;
+  padding: 1px 6px;
+  color: var(--mint);
+}
+dialog {
+  color: var(--text);
+  background: var(--surface);
+  width: min(460px, 92vw);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 80px #0005;
+  font: 14px/1.55 system-ui;
+}
+dialog::backdrop {
+  background: #040c1ac4;
+}
+.aboutHeading,
+dialog nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+dialog h2 {
+  margin: 0;
+  font-size: 20px;
+}
+dialog p {
+  margin: 18px 0;
+}
+dialog nav {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 13px;
+}
+dialog a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+@media (max-width: 480px) {
+  footer {
+    gap: 5px;
+    padding: 0 5px;
+    font-size: 10px;
+  }
+  .brand img {
+    height: 24px;
+    width: 24px;
   }
 }

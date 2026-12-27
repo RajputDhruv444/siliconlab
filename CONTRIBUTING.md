@@ -8,3 +8,11 @@ Follow the [local setup](README.md) and read [SECURITY.md](SECURITY.md). Work on
 4. Submit a pull request describing the behavior, tests, limitations and any licensing or security implications. Include screenshots for visual changes.
 
 Use Prettier for frontend files and Black for Python. Keep generated dependencies, local environments and simulation outputs out of Git. Contributions must be compatible with the MIT license.
+
+## Report a bug
+
+Search [existing issues](https://github.com/RajputDhruv444/siliconlab/issues) and use the [bug form](https://github.com/RajputDhruv444/siliconlab/issues/new?template=bug.yml). Include your version from **About**, operating system, installation method, browser, Docker version, reproduction steps and expected and actual behavior. For signal errors, identify the timestamp and expected bit pattern. Use the smallest shareable example. Remove private HDL, credentials and identifying paths from logs. Follow [SECURITY.md](SECURITY.md) for sensitive reports.
+
+## Request a feature
+
+Use the [feature form](https://github.com/RajputDhruv444/siliconlab/issues/new?template=feature.yml). Describe what you are building, the current obstacle, one example of how the improvement should work and any workarounds you tried. Discuss major changes in an issue before starting a large implementation.
