@@ -1,22 +1,31 @@
-"""Check the Linux side of the WSL launcher against actual built assets."""
+"""Check the local launchers against actual built assets."""
 
+import sys
+import pytest
 import json
 import subprocess
 from urllib.request import Request, urlopen
 
 
-def test_launcher():
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["bash", "scripts/local.sh"],
+        [sys.executable, "-I", "scripts/windows.py", "start", "--no-browser"],
+    ],
+)
+def test_launcher(command):
     url = "http://127.0.0.1:8765/"
-    server = subprocess.Popen(
-        ["bash", "scripts/local.sh"], stdout=subprocess.PIPE, text=True
-    )
+    server = subprocess.Popen(command, stdout=subprocess.PIPE, text=True)
     try:
-        assert url in server.stdout.readline()
+        for line in server.stdout:
+            if url in line:
+                break
+        else:
+            pytest.fail("Server exited before announcing readiness")
         with urlopen(url, timeout=5) as page:
             assert b"SiliconLab" in page.read()
-        second = subprocess.run(
-            ["bash", "scripts/local.sh"], capture_output=True, timeout=10
-        )
+        second = subprocess.run(command, capture_output=True, timeout=10)
         assert second.returncode and b"busy" in second.stderr
         job = {
             "design": "module inv(input a,output y); assign y=~a; endmodule",

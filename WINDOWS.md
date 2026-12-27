@@ -1,4 +1,32 @@
-# Run SiliconLab on Windows 11
+# SiliconLab for Windows
+
+## First installation
+
+1. [Download the SiliconLab ZIP](https://github.com/RajputDhruv444/siliconlab/archive/refs/heads/dev/siliconlab-mvp.zip). Right-click it, choose **Extract All**, and open the extracted folder that contains **setup.bat** and **start.bat**. Use a writable folder on your laptop. Keep the files together.
+2. Double-click **setup.bat**. If prompted, press **Y** to install missing Python or Docker Desktop with WinGet. Review any installer or license prompts. If asked to restart, do so. After installing a prerequisite, reopen **setup.bat** to continue.
+3. On first use, open **Docker Desktop** from Start. Complete its setup, choose Linux containers and wait for the engine to start. If it requests WSL, follow the steps below. Run **setup.bat** again until you see **Setup complete**. An internet connection is required for setup.
+4. Double-click **start.bat**. Leave the console open. The launcher checks Docker, runs a small Icarus simulation and starts the local server. Your default browser opens automatically. Look for **Simulation complete** and a full-adder waveform.
+
+On later visits, double-click **start.bat**. You can create a desktop shortcut to it. Keep the original file in the project folder. Save your simulation results before leaving. Press **Ctrl+C** in the console to stop the app.
+
+## System requirements
+
+Use a supported x64 Windows 11 installation with virtualization enabled. The batch files also target Windows 10 22H2 x64, subject to [Docker Desktop's current Windows requirements and support policy](https://docs.docker.com/desktop/setup/install/windows-install/). Windows 10 Home and Pro reached end of standard support in October 2025. If your system is no longer supported, upgrade to a supported Windows version. Do not install an outdated Docker release to get around the requirements.
+
+Python runs the server directly on Windows. Docker Desktop needs its Linux engine (normally WSL 2, or Hyper-V on eligible editions). No separate Ubuntu distribution, Git, Node.js installation or Windows Verilog compiler is needed for this route. The Docker builds supply Node 24 and Icarus 12. Simulation always uses an isolated Linux container. Run only trusted HDL. See [SECURITY.md](SECURITY.md).
+
+## If something is missing
+
+- **WSL required** — Open PowerShell as administrator and run `wsl --install --no-distribution`. Restart if requested, run `wsl --update`, then start Docker Desktop. If Windows reports virtualization is unavailable, check the device manufacturer's instructions or ask your administrator.
+- **WinGet missing** — Install [Python 3.13 x64](https://www.python.org/downloads/windows/) with the launcher and PATH options, then [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/). Run **setup.bat** again. The script recognizes Python 3.11–3.14.
+- **Docker unavailable** — Open Docker Desktop, complete any first-run prompts and wait for the engine to start. Check that Linux containers are selected. Retry setup or start.
+- **Port busy** — Check for an existing SiliconLab window. Stop that session with Ctrl+C before restarting. Avoid terminating unrelated programs.
+- **No browser window** — Wait for **Ready**, then open http://127.0.0.1:8765/ on this laptop. If the launcher closes, open Command Prompt in the extracted folder, run `start.bat` and read the error. Opening the address alone cannot start the server.
+- **After an update** — Run **setup.bat** in the updated folder. It keeps Python dependencies in .venv-win and builds the web files into dist. Each fresh extraction needs its own setup.
+
+## Existing Ubuntu/WSL installations
+
+The following alternative keeps the original Linux launcher. Skip it if you used the Windows batch files above.
 
 Use WSL 2 with Ubuntu 24.04 and Docker Desktop running Linux containers. This guide assumes an x64 laptop and a checkout in your Ubuntu home folder. Run only trusted Verilog. The server listens on your laptop's loopback interface.
 

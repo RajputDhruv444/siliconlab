@@ -23,3 +23,7 @@ Disposable runner
 The viewer reads Icarus-style digital scalar and binary vector changes, deduplicating aliases by identifier. It displays up to 64 signals and 30,000 transitions. Values are padded to at most 256 bits. Real numbers, arbitrary VCD dialects, full hierarchical navigation and large trace streaming are outside this MVP. Zoom changes the horizontal scale. The cursor selects the last value at or before the chosen tick.
 
 The generator recognizes simple ports, not full SystemVerilog grammar. Parameterized headers, interfaces and complex clocks require a handwritten bench. There is no persistent project storage, dependency download in jobs, external file import or database.
+
+## Windows host
+
+The batch entry points use a dedicated Windows Python environment. Setup builds the editor in an isolated Node build stage and exports only dist. The Debian runner build and host Linux build share runner/stage.sh. Both produce a scratch image with the same entry point and non-root user. Startup checks the Docker engine, reserves the local socket, tests the simulator and waits for Uvicorn readiness before requesting the default browser. The original WSL path remains available separately.

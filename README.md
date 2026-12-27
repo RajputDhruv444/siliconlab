@@ -4,6 +4,10 @@ A local Verilog workbench for exploring digital circuits. Edit a design and test
 
 **Local development only.** Use trusted HDL on a single-user machine. Keep both servers on loopback. Read [SECURITY.md](SECURITY.md) before running simulations.
 
+## Quick start on Windows
+
+[Download the ZIP](https://github.com/RajputDhruv444/siliconlab/archive/refs/heads/dev/siliconlab-mvp.zip), extract it, run **setup.bat**, then **start.bat**. The server runs on Windows and opens your browser. Docker Desktop provides isolated Linux simulations. See the [Windows guide](WINDOWS.md) for prerequisites, Windows 10 support limits and the older WSL workflow.
+
 ## Quick start on Linux
 
 Tested with Debian 13 x86-64, Icarus Verilog 12.0, Node 24, Python 3.12 and rootless Docker. Use a Debian or Ubuntu system with Python 3.11+, Node.js 24 (including npm), and a running [Docker Engine](https://docs.docker.com/engine/install/) accessible to your user. Prefer rootless Docker with cgroup v2 delegation.
@@ -31,10 +35,6 @@ In the original SiliconLab cloud workspace, prepend the local tool path before b
 ```bash
 export PATH="/workspace/.siliconlab-tools/usr/bin:$PATH"
 ```
-
-## Windows with WSL 2
-
-Follow the [Windows installation guide](WINDOWS.md) for the one-time setup and double-click launcher.
 
 ## Try a circuit
 
