@@ -34,10 +34,7 @@ export PATH="/workspace/.siliconlab-tools/usr/bin:$PATH"
 
 ## Windows with WSL 2
 
-1. Run `wsl --install -d Ubuntu-24.04` in an administrator PowerShell window. Restart if prompted and finish Ubuntu account setup.
-2. Install Docker Desktop with Linux containers and enable **Settings → Resources → WSL Integration** for Ubuntu. Alternatively, install Docker Engine inside WSL. Check Docker Desktop licensing for your organization.
-3. Open Ubuntu, install Node 24 in Linux, and clone the repository under your Linux home directory. Follow the Linux commands there. Use the Linux Python and Icarus executables.
-4. Visit **http://127.0.0.1:8765** in Windows with WSL localhost forwarding enabled. Native Windows execution is unsupported.
+Follow the [Windows installation guide](WINDOWS.md) for the one-time setup and double-click launcher.
 
 ## Try a circuit
 
@@ -58,7 +55,7 @@ npm run build
 python -m pytest -q
 ```
 
-The Python suite needs Docker, the built runner and Node. It exercises all bundled designs, checks the full adder truth table, and tests errors and containment. See [architecture](ARCHITECTURE.md), [contributing](CONTRIBUTING.md) and [changes](CHANGELOG.md).
+The Python suite needs Docker, the built runner, Node 24, curl, the built frontend, a .venv installation and a free loopback port 8765. Stop any running local server first. It exercises all bundled designs, checks the full adder truth table, and tests errors and containment. See [architecture](ARCHITECTURE.md), [contributing](CONTRIBUTING.md) and [changes](CHANGELOG.md).
 
 ## Licensing
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a Windows launcher, Ubuntu setup script and local startup integration test.
+
 - Added the React and Monaco workbench with two themes, ten circuits, editable testbenches and a base converter.
 - Added local Docker-backed Icarus compilation and simulation through FastAPI.
 - Added VCD inspection, simulation diagnostics, exhaustive combinational truth tables and JSON, VCD and CSV exports.
