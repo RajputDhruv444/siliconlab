@@ -1,0 +1,13 @@
+FROM debian:trixie-slim AS tools
+RUN apt-get update && apt-get install -y --no-install-recommends iverilog \
+    && iverilog -V | grep -F 'Icarus Verilog version 12.'
+COPY stage.sh run.sh /build/
+WORKDIR /build
+RUN bash stage.sh /rootfs
+
+FROM scratch
+COPY --from=tools /rootfs/ /
+ENV PATH=/bin TMPDIR=/work
+WORKDIR /work
+USER 65534:65534
+ENTRYPOINT ["/bin/sh","/run.sh"]

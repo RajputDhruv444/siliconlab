@@ -1,0 +1,14 @@
+FROM node:24-bookworm AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN --mount=type=secret,id=proxy_ca \
+    if [ -f /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi; \
+    npm ci --no-audit --no-fund
+COPY index.html tsconfig.json vite.config.js ./
+COPY src ./src
+COPY public ./public
+COPY scripts/notices.mjs ./scripts/
+RUN npm run build
+
+FROM scratch
+COPY --from=build /app/dist/ /

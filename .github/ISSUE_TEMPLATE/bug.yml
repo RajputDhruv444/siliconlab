@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible problem with SiliconLab.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. For security concerns, follow [SECURITY.md](https://github.com/RajputDhruv444/siliconlab/blob/main/SECURITY.md) instead of posting details here.
+  - type: input
+    id: version
+    attributes:
+      label: SiliconLab version
+      description: See About in the footer, or provide a commit when setup fails.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS, installation method, browser, Docker version and WSL version if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Identify the example or paste a minimal design and testbench you can share.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: For waveform problems, include the signal, time and value.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Remove credentials, private paths and proprietary HDL before posting.
+      render: text
