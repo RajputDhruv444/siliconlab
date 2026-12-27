@@ -1,0 +1,506 @@
+* {
+  box-sizing: border-box;
+}
+main {
+  --bg: #10151f;
+  --surface: #151c28;
+  --bar: #171e2a;
+  --line: #293344;
+  --text: #e4ebf6;
+  --muted: #99aac2;
+  --mint: #55e3bb;
+  --blue: #77adff;
+  --purple: #c49bff;
+  --gold: #ffba65;
+  --cyan: #55cfe5;
+  --tint: #183932;
+  --hover: #212b3b;
+  --labels: 190px;
+  color-scheme: dark;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    14px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  height: 100dvh;
+  min-height: 660px;
+}
+main.light {
+  color-scheme: light;
+  --bg: #fff;
+  --surface: #f5f8fc;
+  --bar: #f4f7fc;
+  --line: #d8e0ec;
+  --text: #1a2639;
+  --muted: #53657b;
+  --mint: #00765f;
+  --blue: #2461cd;
+  --purple: #8349ba;
+  --gold: #aa5800;
+  --cyan: #067c93;
+  --tint: #d6f4ec;
+  --hover: #e7eef7;
+}
+header,
+footer,
+.brand,
+.crumb,
+button,
+.tabs,
+.bar,
+h4,
+.actions,
+.bar .cursor,
+.log strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header {
+  padding: 0 18px;
+  height: 62px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -0.8px;
+  gap: 0;
+}
+.brand span,
+.accent,
+.chosen,
+.labels code {
+  color: var(--mint);
+}
+main .lucide {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  stroke-width: 1.8;
+}
+.brand .lucide {
+  color: var(--mint);
+  width: 29px;
+  height: 29px;
+  margin-right: 10px;
+}
+.crumb {
+  margin-left: 19px;
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.crumb span {
+  opacity: 0.55;
+}
+.space {
+  flex: 1;
+}
+button {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 500;
+  font-size: 13px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.outline {
+  border-color: var(--line);
+  color: var(--text);
+  padding-inline: 14px;
+}
+.primary {
+  background: #54dfb8;
+  color: #09231d;
+  font-weight: 700;
+  padding-inline: 16px;
+  gap: 0;
+}
+.primary span {
+  margin-left: 4px;
+}
+.primary svg {
+  margin-right: 8px;
+}
+.primary:hover:not(:disabled) {
+  background: #80f8d5;
+  color: #09231d;
+}
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) clamp(310px, 26vw, 460px);
+  grid-template-rows: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 1px;
+  background: var(--line);
+}
+aside,
+.panel {
+  background: var(--bg);
+  min-width: 0;
+  min-height: 0;
+}
+aside {
+  grid-row: 1/3;
+  overflow: auto;
+  background: var(--surface);
+}
+.bar,
+.tabs {
+  background: var(--bar);
+  height: 44px;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  padding: 0 16px;
+  font-size: 13px;
+}
+h4 {
+  margin: 22px 16px 8px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+}
+aside button {
+  width: calc(100% - 16px);
+  margin: 2px 8px;
+  padding: 8px 12px;
+  gap: 12px;
+  color: var(--text);
+  font-weight: 400;
+}
+aside button svg {
+  color: var(--muted);
+}
+aside .chosen {
+  background: var(--tint);
+  font-weight: 600;
+}
+.chosen svg {
+  color: inherit;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+}
+.tabs {
+  gap: 0;
+  padding: 0;
+  overflow: auto;
+}
+.tabs button {
+  height: 100%;
+  padding: 0 13px;
+  border-radius: 0;
+  border-right-color: var(--line);
+  font-size: 12px;
+}
+.tabs button.active {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: inset 0 2px var(--mint);
+}
+.active svg {
+  color: var(--mint);
+}
+.code .tabs button:nth-child(2) svg {
+  color: var(--purple);
+}
+.code .generate {
+  color: var(--blue);
+}
+.editorBox,
+.editor,
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.editor {
+  height: 100%;
+  overflow: hidden;
+}
+.log,
+.converter {
+  padding: 18px;
+}
+.log strong {
+  font-weight: 600;
+  font-size: 13px;
+}
+.log pre,
+.command,
+table,
+.labels,
+.ticks,
+input {
+  font:
+    12px/1.7 "DejaVu Sans Mono",
+    monospace;
+}
+.command,
+.log pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 16px 0;
+}
+.command,
+p,
+.bar span,
+.ticks,
+.empty {
+  color: var(--muted);
+}
+.log pre {
+  font-size: 13px;
+}
+.bad {
+  color: #ef6969;
+}
+.waves {
+  grid-column: 2/4;
+}
+.waves .bar {
+  gap: 6px;
+}
+.bar .cursor {
+  color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  padding: 3px 9px;
+  border-radius: 5px;
+  margin-right: 12px;
+  font-family: monospace;
+}
+.display {
+  display: flex;
+  min-width: 670px;
+}
+.labels {
+  width: var(--labels);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.labels div,
+.plot > div {
+  height: 37px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+}
+.labels div {
+  padding: 0 16px;
+  justify-content: space-between;
+  gap: 6px;
+}
+.labels b,
+.labels code {
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.labels div:first-child,
+.ticks {
+  font: 11px system-ui;
+  color: var(--muted);
+}
+.plot {
+  flex: 1;
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y;
+  background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0
+    0/12.5% 100%;
+}
+.plot > * {
+  pointer-events: none;
+}
+.ticks span {
+  flex: 1;
+  padding-left: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.plot svg {
+  width: 100%;
+  height: 36px;
+  font: 12px monospace;
+}
+.plot i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--gold);
+  width: 1px;
+}
+.plot i:before {
+  content: "";
+  position: absolute;
+  border: 6px solid transparent;
+  border-top: 9px solid var(--gold);
+  left: -5px;
+}
+.empty {
+  margin: auto;
+  padding: 16px;
+}
+.actions,
+p {
+  margin: 16px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+}
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 5px;
+}
+th,
+tr:nth-child(even) {
+  background: var(--surface);
+}
+.converter {
+  overflow: auto;
+}
+input {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 8px;
+  margin: 5px 0 14px;
+  color: var(--text);
+  width: 100%;
+}
+footer {
+  height: 27px;
+  padding: 0 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  gap: 16px;
+}
+.mobile {
+  display: none;
+}
+.spin {
+  animation: rotate 1s linear infinite;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (max-width: 1060px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+  aside {
+    display: none;
+  }
+  aside.open {
+    display: block;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 230px;
+    z-index: 10;
+    box-shadow: 0 0 0 100vw #03081a80;
+  }
+  .mobile {
+    display: flex;
+    width: auto;
+    margin: 0;
+    padding: 6px;
+  }
+  .waves {
+    grid-column: 1/3;
+  }
+  .crumb,
+  .generate span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  main {
+    height: auto;
+    --labels: 110px;
+  }
+  .workspace {
+    display: flex;
+    flex-direction: column;
+  }
+  .code {
+    height: 400px;
+  }
+  .waves {
+    order: 1;
+    height: 300px;
+  }
+  .out {
+    order: 2;
+    height: 345px;
+  }
+  header {
+    padding: 0 6px;
+    gap: 2px;
+    height: 54px;
+  }
+  header button,
+  .primary,
+  .outline,
+  .tabs button {
+    padding-inline: 7px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .brand .lucide {
+    width: 21px;
+    margin-right: 4px;
+  }
+  header button span,
+  footer span,
+  .bar > svg {
+    display: none;
+  }
+  .waves .bar {
+    padding: 0 8px;
+    gap: 2px;
+  }
+  .waves button {
+    padding: 5px;
+  }
+  .labels div {
+    padding: 0 6px;
+  }
+  .bar .cursor {
+    margin: 0;
+    padding: 3px;
+  }
+}
